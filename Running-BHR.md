@@ -37,7 +37,8 @@ The output of `univariate` is an R object. Of interest to most users will be:
 
 1) `output_name$mixed_model$heritabilities`: Reports the burden h2 and burden h2 standard error for each annotation and total heritability
 2) `output_name$mixed_model$enrichments`: Reports the burden h2 enrichment and burden h2 enrichment standard error for each annotation
-
+3) `output_name$significant_genes`: Various descriptive statistics and parameter estimates for significant genes
+4) `output_name$qc`: Various QC metrics, including the intercept, attenuation ratio, and lambda GC.
 ## **Bivariate `BHR` analysis (Genetic Correlation)**
 
 Sample command:
@@ -58,7 +59,8 @@ BHR(mode = "bivariate",
 
 The output of `bivariate` is an R object. Of interest to most users will be:
 
-1) `output_name$rg$rg_mixed` and `output_name$rg$rg_mixed_se`: Reports the burden h2 rg and burden h2 rg standard error for the trait pair
+1) `output_name$rg$rg_mixed` and `output_name$rg$rg_mixed_se`: Reports the burden genetic correlation and burden genetic correlation standard error for the trait pair
+2) `output_name$rg$rho_mixed` and `output_name$rg$rho_mixed_se`: Reports the burden genetic covariance and burden h2 genetic covariance standard error for the trait pair
 
 ## **Aggregate `BHR` analysis**
 
