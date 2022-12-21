@@ -167,5 +167,7 @@ print(paste0("BP Synonymous Burden Heritability: ",
 
 ```
 "BP PTV Burden Heritability: 0.0179 (0.003)"
+
 "BP Missense MPC > 2 Burden Heritability: 0.0021 (0.0011)"
+
 "BP Synonymous Burden Heritability: 0.0015 (0.0021)"
