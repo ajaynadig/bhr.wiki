@@ -1,4 +1,4 @@
-## Overview of `BHR` usage
+# Overview of `BHR` usage
 
 `BHR` can be used in different modes, depending on desired outputs. The three primary modes are:
 
@@ -17,7 +17,7 @@ In the manuscript, we define frequency/function bins by order of AF magnutide (e
 
 If you are interested in a "quick and dirty" first analysis without needing to run BHR for many bins in parallel, you may consider running BHR for only singleton LoF mutations. 
 
-**Univariate `BHR` analysis**
+## **Univariate `BHR` analysis**
 
 Sample command:
 
@@ -38,7 +38,7 @@ The output of `univariate` is an R object. Of interest to most users will be:
 1) `output_name$mixed_model$heritabilities`: Reports the burden h2 and burden h2 standard error for each annotation and total heritability
 2) `output_name$mixed_model$enrichments`: Reports the burden h2 enrichment and burden h2 enrichment standard error for each annotation
 
-**Bivariate `BHR` analysis (Genetic Correlation)**
+## **Bivariate `BHR` analysis (Genetic Correlation)**
 
 Sample command:
 
@@ -60,7 +60,7 @@ The output of `bivariate` is an R object. Of interest to most users will be:
 
 1) `output_name$rg$rg_mixed` and `output_name$rg$rg_mixed_se`: Reports the burden h2 rg and burden h2 rg standard error for the trait pair
 
-**Aggregate `BHR` analysis**
+## **Aggregate `BHR` analysis**
 
 In many cases, one may want to perform a BHR analysis that aggregates across multiple sets of summary statistics. For example:
 
@@ -92,7 +92,7 @@ The output of `univariate` is an R object. Of interest to most users will be:
 
 We realize that output from this function is sparse, and plan on updating it to provide richer output from the aggregate analysis.
 
-**Optional flags**
+## **Optional flags**
 
 There are also many optional flags that can be included in the BHR analysis, that may be of interest to some users:
 
