@@ -102,9 +102,6 @@ There are also many optional flags that can be included in the BHR analysis, tha
 4) `fixed_genes`: BHR models significant genes as fixed effects, and identifies those significant genes via a simple chi-squared test (see "Large-effect genes as fixed effects" in the methods section of the BHR paper). If you have identified significant genes via a more sophisticated approach (for example, using linear mixed models in SAIGE-GENE+), you can input a list of genes here, which BHR will then use for fixed-effects instead of performing the chi-squared test. (Default: NULL)
 5) `output_jackknife_h2`: Output leave-block-out jackknife heritability estimates. (Default: FALSE)
 6) `output_jackknife_rg`: Output leave-block-out jackknife covariance and correlation estimates. (Default: FALSE)
-7) `ss_list_trait1`: 
-8) `ss_list_trait2`: 
-9) `trait_list`:
 10) `overdispersion`: Include a term in the model that fits an overdispersion term. See Equation 10 in the BHR paper. In practice, overdispersion heritability inference in BHR is much less powerful than burden heritability inference, and modelling overdispersion can cause issues due to approximate colinearity with the intercept, so we do not model overdispersion by default, meaning that the intercept by default reflects both confounding and overdispersion (Default: FALSE)
 11) `all_models`: If TRUE, outputs results using only random-effects model (e.g. excluding significant/fixed genes), in addition to mixed model. (Default: FALSE)
 12) `slope_correction`: A user-specified correction to be made to the inferred regression coefficient. We made use of this flag to correct for LD, see "Accounting for LD" in the methods section of the BHR paper.
