@@ -1,6 +1,6 @@
-## Preparing Input Files for  `BHR`
+# Preparing Input Files for  `BHR`
 
-# *Variant-level summary statistics*
+## *Variant-level summary statistics*
 
 Overview: A text file, with a row per variant and column per required variable (note mandatory column names). For example: if you are analyzing 15,000 genes, each with 10 variants, this file will have 150,000 lines, excluding the header.
 
@@ -35,7 +35,7 @@ Note that having other columns with additional variant-level information will no
 
 ```
 
-# *Baseline-BHR*
+## *Baseline-BHR*
 
 Overview: A text file, with a row per gene and a column per gene set annotation, with elements equal to 1 to denote gene set membership and 0 otherwise. A *Baseline-BHR* file is required for `BHR`, as failure to control for frequency-dependent architecture can lead to bias in heritability estimates (analogous to motivation for baseline model in LD Score Regression). 
 
@@ -58,7 +58,7 @@ b) **Gene membership annotations** (required column names: no restrictions): 1 o
   ENSG00000001036            0            0            1            0
 ```
 
-# *Gene set annotations*
+## *Gene set annotations*
 
 Overview: `BHR` can accept an arbitrary number of gene sets, in addition to the *Baseline-BHR* annotations. `BHR` will estimate genetic architecture parameters for these gene sets. 
 
