@@ -60,6 +60,38 @@ The output of `bivariate` is an R object. Of interest to most users will be:
 
 1) `output_name$rg$rg_mixed` and `output_name$rg$rg_mixed_se`: Reports the burden h2 rg and burden h2 rg standard error for the trait pair
 
+**Aggregate `BHR` analysis**
+
+In many cases, one may want to perform a BHR analysis that aggregates across multiple sets of summary statistics. For example:
+
+1) You are interested in the "total burden heritability" for a trait, and so want to aggregate burden heritability across different burden masks. For example, you could combine pLoF and damaging missense burden heritability for height.
+2) You have separate summary statistics for related traits, e.g. neuroticism/depression/anxiety, and want to "meta-analyze" burden heritability across these traits.
+
+In these cases, BHR should be run in "aggregate" mode. You should create one summary statistics file for each burden mask, containing combined summary statistics across traits (e.g. making use of the "phenotype_key" column). 
+
+Sample command:
+
+```
+BHR(mode = "aggregate", 
+    ss_list_trait1 = c(sumstats_pLoF,sumstats_missense),
+    trait_list = c("neuroticism","depression","anxiety"),
+    annotations = list(baseline, annotation_1))
+```
+
+*Required flags:*
+
+1) `mode`: For univariate analysis, select "univariate"
+2) `ss_list_trait1`: The gene-level summary statisics file described above, filtered to the phenotypes of interest
+3) `trait_list`: A list of traits to be meta-analyzed, corresponding to values of `phenotype_key` in the summary statistics. Note that for use case 1) above, `trait_list` would only have one element (e.g. c("height").
+4) `annotations`: A list of gene annotations, including the baseline file (required), and any additional gene set annotations
+
+The output of `univariate` is an R object. Of interest to most users will be:
+
+1) `output_name$aggregated_mixed_model_h2`: Meta-analyzed heritability across traits in `trait_list`, aggregated across burden masks
+2) `output_name$aggregated_mixed_model_h2se`: Standard error of meta-analyzed heritability across traits in `trait_list`, aggregated across burden masks
+
+We realize that output from this function is sparse, and plan on updating it to provide richer output from the aggregate analysis.
+
 **Optional flags**
 
 There are also many optional flags that can be included in the BHR analysis, that may be of interest to some users:
