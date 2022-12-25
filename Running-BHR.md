@@ -16,7 +16,7 @@ Variants profiled through exome sequencing span functional consequence (e.g., pr
 
 In the manuscript, we define frequency/function bins by order of AF magnutide (e.g., 1e-5 < AF < 1e-4) and PolyPhen2 predicted consequence.
 
-If you are interested in a "quick and dirty" first analysis without needing to run BHR for many bins in parallel, you may consider running BHR for only singleton LoF mutations. 
+If you are interested in a "quick and dirty" first analysis without needing to run BHR for many bins in parallel, you may consider running BHR for only singleton pLoF mutations. 
 
 ## **Univariate `BHR` analysis**
 
@@ -32,7 +32,7 @@ BHR(mode = "univariate",
 
 1) `mode`: For univariate analysis, select "univariate"
 2) `trait1_sumstats`: The variant-level summary statistics file described above, filtered to the phenotype of interest
-3) `annotations`: A list of gene annotations, including the baseline file (required), and any additional gene set annotations
+3) `annotations`: A list of gene annotations, including the baseline file (required), and any additional gene set annotations. Note that these must be wrapped in list(), even if only using the single baseline annotation.
 
 The output of `univariate` is an R object. Of interest to most users will be:
 
@@ -68,15 +68,15 @@ The output of `bivariate` is an R object. Of interest to most users will be:
 In many cases, one may want to perform a BHR analysis that estimates the total or mean burden heritability across multiple sets of summary statistics. 
 There are three typical use cases for `aggregate`:
 
-1) You are interested in the total burden heritability for a single trait across multiple frequency-function strata. For example, you might want to sum the ultra-rare pLoF and ultra-rare damaging missense burden heritability for height. 
-2) You are interested in the mean burden heritability for multiple traits within a single frequency-function strata (e.g., mean burden heritability for height and RBC count from ultra-rare pLoF).
-3) You are interested in the total burden heritability for multiple traits across multiple frequency-function strata, where you want to first calculate the mean burden heritability across multiple traits within each of multiple frequency-function strata (function 2), then you want to sum that mean across the frequency-function strata (step 1).
+Case 1) You are interested in the total burden heritability for a **single** trait across **multiple** frequency-function strata. For example, you might want to sum the ultra-rare pLoF and ultra-rare damaging missense burden heritability for height. 
+Case 2) You are interested in the mean burden heritability for **multiple** traits within a **single** frequency-function strata (e.g., mean burden heritability for height and RBC count from ultra-rare pLoF).
+Case 3) You are interested in the total burden heritability for **multiple** traits across **multiple** frequency-function strata, where you want to first calculate the mean burden heritability across multiple traits within each of multiple frequency-function strata (case 2), then you want to sum that mean across the frequency-function strata (case 1).
 
 In these cases, BHR should be run in "aggregate" mode. This function requires one summary statistics file for each frequency-function strata, each containing combined summary statistics across traits. For example, if you have two traits and two frequency function bins (e.g., height and RBC across ultra-rare pLoF and damaging missense) and you are interested in calculating step 3 above, you need two summary statistic files: one for ultra-rare pLoF with variant-level statistics for each trait, and one for ultra-rare missense).  
 
 Note that running in `aggregate` is equivalent to summing/taking the mean across conditions in `univariate` mode, except `aggregate` calculates the appropriate standard error.
 
-Sample command for function 1 above:
+Sample command for case 1 above:
 
 ```
 BHR(mode = "aggregate", 
@@ -85,7 +85,7 @@ BHR(mode = "aggregate",
     annotations = list(baseline, annotation_1))
 ```
 
-Sample command for function 2 above:
+Sample command for case 2 above:
 
 ```
 BHR(mode = "aggregate", 
@@ -94,7 +94,7 @@ BHR(mode = "aggregate",
     annotations = list(baseline, annotation_1))
 ```
 
-Sample command for function 3 above:
+Sample command for case 3 above:
 
 ```
 BHR(mode = "aggregate", 
