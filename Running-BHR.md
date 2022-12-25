@@ -75,19 +75,19 @@ Sample command:
 
 ```
 BHR(mode = "aggregate", 
-    ss_list_trait1 = c(sumstats_pLoF,sumstats_missense),
-    trait_list = c("neuroticism","depression","anxiety"),
+    ss_list_trait1 = list(sumstats_pLoF,sumstats_missense),
+    trait_list = list("neuroticism","depression","anxiety"),
     annotations = list(baseline, annotation_1))
 ```
 
 *Required flags:*
 
-1) `mode`: For univariate analysis, select "univariate"
+1) `mode`: For aggregate analysis, select "aggregate"
 2) `ss_list_trait1`: The gene-level summary statisics file described above, filtered to the phenotypes of interest
 3) `trait_list`: A list of traits to be meta-analyzed, corresponding to values of `phenotype_key` in the summary statistics. Note that for use case 1) above, `trait_list` would only have one element (e.g. c("height").
 4) `annotations`: A list of gene annotations, including the baseline file (required), and any additional gene set annotations
 
-The output of `univariate` is an R object. Of interest to most users will be:
+The output of `aggregate` is an R object. Of interest to most users will be:
 
 1) `output_name$aggregated_mixed_model_h2`: Meta-analyzed heritability across traits in `trait_list`, aggregated across burden masks
 2) `output_name$aggregated_mixed_model_h2se`: Standard error of meta-analyzed heritability across traits in `trait_list`, aggregated across burden masks
