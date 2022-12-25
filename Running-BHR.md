@@ -4,6 +4,7 @@
 
 1) Univariate: estimate heritability and genetic architecture for a single phenotype
 2) Bivariate: estimate cross trait genetic correlation and genetic architecture
+3) Aggregate: estimate the mean or summed burden heritability across traits or frequency-function groups
 
 **Important note about variant filtering by frequency and functional consequence**
 
@@ -30,7 +31,7 @@ BHR(mode = "univariate",
 *Required flags:*
 
 1) `mode`: For univariate analysis, select "univariate"
-2) `trait1_sumstats`: The gene-level summary statisics file described above, filtered to the phenotype of interest
+2) `trait1_sumstats`: The variant-level summary statistics file described above, filtered to the phenotype of interest
 3) `annotations`: A list of gene annotations, including the baseline file (required), and any additional gene set annotations
 
 The output of `univariate` is an R object. Of interest to most users will be:
@@ -53,8 +54,8 @@ BHR(mode = "bivariate",
 *Required flags:*
 
 1) `mode`: For bivariate analysis, select "bivariate"
-2) `trait1_sumstats`: The gene-level summary statisics file described above, filtered to phenotype 1
-3) `trait2_sumstats`: The gene-level summary statisics file described above, filtered to phenotype 2
+2) `trait1_sumstats`: The variant-level summary statistics file described above, filtered to phenotype 1
+3) `trait2_sumstats`: The variant-level summary statistics file described above, filtered to phenotype 2
 4)  `annotations`: A list of gene annotations, including the baseline file (required), and any additional gene set annotations
 
 The output of `bivariate` is an R object. Of interest to most users will be:
@@ -64,35 +65,55 @@ The output of `bivariate` is an R object. Of interest to most users will be:
 
 ## **Aggregate `BHR` analysis**
 
-In many cases, one may want to perform a BHR analysis that aggregates across multiple sets of summary statistics. For example:
+In many cases, one may want to perform a BHR analysis that estimates the total or mean burden heritability across multiple sets of summary statistics. 
+There are three typical use cases for `aggregate`:
 
-1) You are interested in the "total burden heritability" for a trait, and so want to aggregate burden heritability across different burden masks. For example, you could combine pLoF and damaging missense burden heritability for height.
-2) You have separate summary statistics for related traits, e.g. neuroticism/depression/anxiety, and want to "meta-analyze" burden heritability across these traits.
+1) You are interested in the total burden heritability for a single trait across multiple frequency-function strata. For example, you might want to sum the ultra-rare pLoF and ultra-rare damaging missense burden heritability for height. 
+2) You are interested in the mean burden heritability for multiple traits within a single frequency-function strata (e.g., mean burden heritability for height and RBC count from ultra-rare pLoF).
+3) You are interested in the total burden heritability for multiple traits across multiple frequency-function strata, where you want to first calculate the mean burden heritability across multiple traits within each of multiple frequency-function strata (function 2), then you want to sum that mean across the frequency-function strata (step 1).
 
-In these cases, BHR should be run in "aggregate" mode. You should create one summary statistics file for each burden mask, containing combined summary statistics across traits (e.g. making use of the "phenotype_key" column). 
+In these cases, BHR should be run in "aggregate" mode. This function requires one summary statistics file for each frequency-function strata, each containing combined summary statistics across traits. For example, if you have two traits and two frequency function bins (e.g., height and RBC across ultra-rare pLoF and damaging missense) and you are interested in calculating step 3 above, you need two summary statistic files: one for ultra-rare pLoF with variant-level statistics for each trait, and one for ultra-rare missense).  
 
-Sample command:
+Note that running in `aggregate` is equivalent to summing/taking the mean across conditions in `univariate` mode, except `aggregate` calculates the appropriate standard error.
+
+Sample command for function 1 above:
 
 ```
 BHR(mode = "aggregate", 
-    ss_list_trait1 = list(sumstats_pLoF,sumstats_missense),
-    trait_list = list("neuroticism","depression","anxiety"),
+    ss_list_trait1 = list(sumstats_ultrarare_pLoF,sumstats_ultrarare_missense),
+    trait_list = list("height"),
+    annotations = list(baseline, annotation_1))
+```
+
+Sample command for function 2 above:
+
+```
+BHR(mode = "aggregate", 
+    ss_list_trait1 = list(sumstats_ultrarare_pLoF),
+    trait_list = list("height","RBC"),
+    annotations = list(baseline, annotation_1))
+```
+
+Sample command for function 3 above:
+
+```
+BHR(mode = "aggregate", 
+    ss_list_trait1 = list(sumstats_ultrarare_pLoF,sumstats_ultrarare_missense),
+    trait_list = list("height","RBC"),
     annotations = list(baseline, annotation_1))
 ```
 
 *Required flags:*
 
 1) `mode`: For aggregate analysis, select "aggregate"
-2) `ss_list_trait1`: The gene-level summary statisics file described above, filtered to the phenotypes of interest
-3) `trait_list`: A list of traits to be meta-analyzed, corresponding to values of `phenotype_key` in the summary statistics. Note that for use case 1) above, `trait_list` would only have one element (e.g. c("height").
+2) `ss_list_trait1`: The list of summary statistics files, described above
+3) `trait_list`: A list of traits to be meta-analyzed, corresponding to values of `phenotype_key` in the summary statistics. 
 4) `annotations`: A list of gene annotations, including the baseline file (required), and any additional gene set annotations
 
 The output of `aggregate` is an R object. Of interest to most users will be:
 
 1) `output_name$aggregated_mixed_model_h2`: Meta-analyzed heritability across traits in `trait_list`, aggregated across burden masks
 2) `output_name$aggregated_mixed_model_h2se`: Standard error of meta-analyzed heritability across traits in `trait_list`, aggregated across burden masks
-
-We realize that output from this function is sparse, and plan on updating it to provide richer output from the aggregate analysis.
 
 ## **Optional flags**
 
