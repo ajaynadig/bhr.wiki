@@ -2,11 +2,11 @@
 
 ## *Variant-level summary statistics*
 
-Overview: A text file, with a row per variant and column per required variable (note mandatory column names). For example: if you are analyzing 15,000 genes, each with 10 variants, this file will have 150,000 lines, excluding the header.
+Overview: A text file, with a row per variant per trait and column per required variable (note mandatory column names). For example: if you are analyzing 15,000 genes, each with 10 variants, across two traits, this file will have 300,000 lines, excluding the header.
 
 *Required columns*
 
-a) **Gene name** (required column name: `gene`): Any gene naming convention is valid (i.e. ENSEMBL ID), as long as the convention is consistent with that used in Baseline-BHR (see below)
+a) **Gene name** (required column name: `gene`): Any gene naming convention is valid (i.e. ENSEMBL ID), as long as the convention is consistent with that used in the baseline-BHR file (see below)
 
 b) **Chromosome** (required column name: `chromosome`): The chromosome of the gene. 
 
