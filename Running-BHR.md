@@ -69,7 +69,9 @@ In many cases, one may want to perform a BHR analysis that estimates the total o
 There are three typical use cases for `aggregate`:
 
 Case 1) You are interested in the total burden heritability for a **single** trait across **multiple** frequency-function strata. For example, you might want to sum the ultra-rare pLoF and ultra-rare damaging missense burden heritability for height. 
+
 Case 2) You are interested in the mean burden heritability for **multiple** traits within a **single** frequency-function strata (e.g., mean burden heritability for height and RBC count from ultra-rare pLoF).
+
 Case 3) You are interested in the total burden heritability for **multiple** traits across **multiple** frequency-function strata, where you want to first calculate the mean burden heritability across multiple traits within each of multiple frequency-function strata (case 2), then you want to sum that mean across the frequency-function strata (case 1).
 
 In these cases, BHR should be run in "aggregate" mode. This function requires one summary statistics file for each frequency-function strata, each containing combined summary statistics across traits. For example, if you have two traits and two frequency function bins (e.g., height and RBC across ultra-rare pLoF and damaging missense) and you are interested in calculating step 3 above, you need two summary statistic files: one for ultra-rare pLoF with variant-level statistics for each trait, and one for ultra-rare missense).  
