@@ -2,7 +2,7 @@
 
 ## *Variant-level summary statistics*
 
-Overview: A text file, with a row per variant per trait and column per required variable (note mandatory column names). For example: if you are analyzing 15,000 genes, each with 10 variants, across two traits, this file will have 300,000 lines, excluding the header.
+Overview: A text file, with a row per variant per trait and column per required variable (note mandatory column names). For example: if you are analyzing 15,000 genes, each with 10 variants, across two traits, this file will have 300,000 lines, excluding the header. Note: We have provided a [Hail](https://hail.is/) script in the `example` directory (file: _genebass_variant_filter_january_2023.py_) for downloading Genebass variant-level summary statistics.
 
 *Required columns*
 
