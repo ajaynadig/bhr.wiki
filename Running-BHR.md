@@ -79,6 +79,8 @@ In these cases, BHR should be run in "aggregate" mode. This function requires on
 
 Note that running in `aggregate` is equivalent to summing/taking the mean across conditions in `univariate` mode, except `aggregate` calculates the appropriate standard error.
 
+Note that `aggregate` does not currently run the same suite of QC checks run by `univariate`. We recommend that users first run each set of summary statistics through `univariate` first to ensure there are no QC failures.
+
 Sample command for case 1 above:
 
 ```
