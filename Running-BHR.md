@@ -40,6 +40,7 @@ The output of `univariate` is an R object. Of interest to most users will be:
 2) `output_name$mixed_model$enrichments`: Reports the burden h2 enrichment and burden h2 enrichment standard error for each annotation
 3) `output_name$significant_genes`: Various descriptive statistics and parameter estimates for significant genes
 4) `output_name$qc`: Various QC metrics, including the intercept, attenuation ratio, and lambda GC.
+
 ## **Bivariate `BHR` analysis (Genetic Correlation)**
 
 Sample command:
@@ -82,7 +83,7 @@ Sample command for case 1 above:
 
 ```
 BHR(mode = "aggregate", 
-    ss_list_trait1 = list(sumstats_ultrarare_pLoF,sumstats_ultrarare_missense),
+    ss_list = list(sumstats_ultrarare_pLoF,sumstats_ultrarare_missense),
     trait_list = list("height"),
     annotations = list(baseline, annotation_1))
 ```
@@ -91,7 +92,7 @@ Sample command for case 2 above:
 
 ```
 BHR(mode = "aggregate", 
-    ss_list_trait1 = list(sumstats_ultrarare_pLoF),
+    ss_list = list(sumstats_ultrarare_pLoF),
     trait_list = list("height","RBC"),
     annotations = list(baseline, annotation_1))
 ```
@@ -100,7 +101,7 @@ Sample command for case 3 above:
 
 ```
 BHR(mode = "aggregate", 
-    ss_list_trait1 = list(sumstats_ultrarare_pLoF,sumstats_ultrarare_missense),
+    ss_list = list(sumstats_ultrarare_pLoF,sumstats_ultrarare_missense),
     trait_list = list("height","RBC"),
     annotations = list(baseline, annotation_1))
 ```
@@ -108,7 +109,7 @@ BHR(mode = "aggregate",
 *Required flags:*
 
 1) `mode`: For aggregate analysis, select "aggregate"
-2) `ss_list_trait1`: The list of summary statistics files, described above
+2) `ss_list`: The list of summary statistics files, described above
 3) `trait_list`: A list of traits to be meta-analyzed, corresponding to values of `phenotype_key` in the summary statistics. 
 4) `annotations`: A list of gene annotations, including the baseline file (required), and any additional gene set annotations
 
