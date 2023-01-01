@@ -1,1 +1,1 @@
-Welcome to the bhr wiki!
+Welcome to the BHR Wiki!
