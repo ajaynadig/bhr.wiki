@@ -14,7 +14,7 @@ c) **Gene position in base pairs** (required column name: `gene_position`): The 
 
 d) **Phenotype sample size** (required column name: `N`): Phenotype sample size in the association study. In the case of a case/control association study, this number should be n_cases + n_controls.
 
-e) **Variant per-allele effect sizes** (required column name: `beta`): The per-allele effect size of the variant, e.g. in units of sd(phenotype)/sd(genotype), from a linear model. Note that, in the case of a case/control association study, inputting betas from a logistic regression will give incorrect output. Linear model per-allele effect sizes can be computed from case/control allele counts; see Equation 33 from the [BHR paper](https://www.medrxiv.org/content/10.1101/2022.07.06.22277335v2.full.pdf) and the [example using BipEx data](https://github.com/ajaynadig/bhr/tree/master/example)
+e) **Variant per-allele effect sizes** (required column name: `beta`): The per-allele effect size of the variant, e.g. in units of sd(phenotype)/sd(genotype), from a linear model. Note that, in the case of a case/control association study, inputting betas from a logistic regression will give incorrect output. Linear model per-allele effect sizes can be computed from case/control allele counts; see Equation 34 from the [BHR paper](https://www.nature.com/articles/s41586-022-05684-z) and the [example using BipEx data](https://github.com/ajaynadig/bhr/tree/master/example)
 
 f) **Allele frequency** (required column name: `AF`): The frequency of the allele. Note: users may also provide the variance of the allele instead of the allele frequency, with a column named `variant_variance` and setting custom_variant_variances = TRUE. 
 
